@@ -7,25 +7,30 @@
     .container{
 width: 100%; 
 min-height: 100vh;
-background: linear-gradient(135deg, #153677,#4e085f);
-padding: 10px;
+display: flex;
+justify-content: center;
+align-items: center;
+background: linear-gradient(135deg, #667eea,#764ba2,#6B73ff);
+padding: 20px;
+
     }
-    .todo-app{
+    .to-do-app{
 
         width: 100%;
-        max-width: 540;
+        max-width: 540px;
         background-color: #fff;
-        margin: 100px auto 20px;
-        padding: 40px 30px 70px;
-        border-radius: 10px;
+        margin: 100px auto;
+        padding: 30px ;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,.25);
     }
-    .todo-app h2{
+    .to-do-app h2{
         color: #002765;
         display:flex ;
         align-items: center;
         margin-bottom: 20px;
     }   
-    .todo-app h2 img{
+    .to-do-app h2 img{
         width:30px;
         margin-left: 10px;
     }
@@ -44,9 +49,10 @@ padding: 10px;
         outline: none;
         background: transparent;
         padding: 10px;
-        font-weight: 14px;
+        font: size 16px;
     }
     button{
+        transition: .3s;
         border: none;
         outline: none;
         padding: 16px 50px;
@@ -56,6 +62,10 @@ padding: 10px;
         cursor: pointer;
         border-radius:40px;
     }
+    button:hover{
+        background-color: #e63b29;
+        transform: scale(1.05);
+    }
     ul li{
         list-style: none;
         font-size:17px;
@@ -63,8 +73,9 @@ padding: 10px;
         user-select: none;
         cursor: pointer;
         position: relative;
+        transition: .3s ease;
     }
-    ul li ::before{
+    ul li::before{
        content: '';
        position: absolute;
        height: 28px;
@@ -76,7 +87,11 @@ padding: 10px;
        top: 12px;
        left: 8px;
     }
-       ul li.checked{
+    ul li.checked{
+        color: #555;
+        text-decoration: line-through;
+    }
+       ul li.checked::before{
         color: #555;
         text-decoration: line-through;
         background-image: url(images/checked.png);
@@ -95,8 +110,19 @@ padding: 10px;
        }
        ul li span:hover{
         background: #edeef0;
+        border-radius: 8px;
 
 
+       }
+       input:focus{
+        outline: none;
+       }
+
+       #task-counter {
+        margin: 15px 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: #555;
        }
 
     
